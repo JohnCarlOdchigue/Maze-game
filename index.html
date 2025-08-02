@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maze Game</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Maze Game</h1>
+  <div class="controls">
+    <label for="size">Maze Size:</label>
+    <select id="size">
+      <option value="15">15×15</option>
+      <option value="25" selected>25×25</option>
+      <option value="35">35×35</option>
+      <option value="45">45×45</option>
+    </select>
+    <label for="algorithm">Algorithm:</label>
+    <select id="algorithm">
+      <option value="prims">Prim's</option>
+      <option value="kruskals">Kruskal's</option>
+      <option value="bfs">BFS Solve</option>
+      <option value="dfs">DFS Solve</option>
+    </select>
+    <button id="generate">Generate New Maze</button>
+    <button id="solve">Solve Maze</button>
+    <button id="reset">Reset</button>
+  </div>
+  <canvas id="mazeCanvas" width="600" height="600" aria-label="Maze Canvas" tabindex="0"></canvas>
+  <script type="module">
+    import { MazeGame } from './src/MazeGame.js';
+    const controls = {
+      size: document.getElementById('size'),
+      algorithm: document.getElementById('algorithm'),
+      generate: document.getElementById('generate'),
+      solve: document.getElementById('solve'),
+      reset: document.getElementById('reset')
+    };
+    const canvas = document.getElementById('mazeCanvas');
+    new MazeGame(canvas, controls);
+  </script>
+</body>
+</html>

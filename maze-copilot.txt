@@ -1,0 +1,58 @@
+---
+applyTo: "**"
+---
+
+# Project Overview
+
+This repository contains an **interactive maze game** built with plain HTML, CSS and JavaScript.
+On load it generates a medium (25×25) maze automatically, then lets users:
+
+- Navigate manually via WASD
+- Generate new randomized mazes (Prim’s/Kruskal’s)
+- Watch an animated BFS/DFS solution
+
+## Folder Structure
+
+maze-game/
+├── index.html # Main HTML scaffold with <canvas> and controls
+├── styles.css # All styling and responsive layout
+├── src/
+│ ├── MazeGenerator.js # Prims/Kruskal maze-creation logic
+│ ├── PathfindingAlgorithms.js # BFS & DFS search + animation logic
+│ └── MazeGame.js # Canvas rendering, user input, event wiring
+└── README.md # Setup, usage, and contribution guidelines
+
+## Dependencies & Frameworks
+
+- **Vanilla ES6+ JavaScript** (classes, arrow functions, modules)
+- **HTML5 Canvas** for drawing maze, player, and search animation
+- **Tailwind CSS** for utility-first styling, theming, and responsive design
+
+## Coding Standards
+
+- Always end statements with semicolons.
+- Use single quotes for strings.
+- Prefer arrow functions and ES6 classes: `class MazeGame { … }`
+- Write JSDoc comments for all public methods.
+- Keep modules small and focused (one responsibility per file).
+
+## Performance & Animation Guidelines
+
+- **Dynamic animation speed**: delay = `Math.max(1, 500 / (rows * cols))` or batch-draw via `requestAnimationFrame`.
+- Small mazes (15×15): slower (~20 ms) for clarity.
+- Large mazes (45×45): near-instant (< 5 ms) to maintain 60 fps.
+- Batch several cell-visits per frame on large grids to avoid jank.
+
+## UI & Accessibility Guidelines
+
+- **Controls**:
+  - Maze size dropdown (15×15, 25×25, 35×35, 45×45)
+  - Algorithm selector (BFS | DFS)
+  - Buttons: “Generate New Maze”, “Solve Maze”, “Reset”
+- **Color coding**:
+  - Walls & paths in neutral tones
+  - Visited cells highlighted in light color
+  - Final path in green
+  - Player as a green circle, goal as a red square
+- **Theming**: include light/dark mode toggle via CSS custom properties.
+- **Accessibility**: proper `<label>`s, ARIA roles on controls, keyboard focus styles, touch-friendly hit targets.
